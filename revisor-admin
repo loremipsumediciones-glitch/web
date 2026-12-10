@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estudio de Correcciones — Admin Lorem Ipsum</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0E1014; --card: #161920; --in: #0B0D11; --ink: #F4EFE6; --muted: #9BA1AE;
+  --line: rgba(255,255,255,0.1); --acc: #C85A38; --green: #22C55E; --red: #EF4444;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--ink); font-family: 'Plus Jakarta Sans', system-ui, sans-serif; padding: 20px 14px 70px 14px; line-height: 1.5; }
+.wrap { max-width: 1180px; margin: 0 auto; }
+
+.topbar {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+  padding-bottom: 16px; margin-bottom: 22px; border-bottom: 1px solid var(--line);
+}
+.brand { font-family: 'Cormorant Garamond', serif; font-size: 1.75rem; font-weight: 700; }
+.eyebrow { font-family: 'Space Mono', monospace; font-size: 10px; color: var(--acc); text-transform: uppercase; letter-spacing: .12em; }
+
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; margin-bottom: 18px; }
+.card h2 { font-family: 'Cormorant Garamond', serif; font-size: 1.55rem; margin-bottom: 12px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.grid3 { display: grid; grid-template-columns: 150px 110px 1fr; gap: 12px; }
+@media (max-width: 780px) { .grid2, .grid3 { grid-template-columns: 1fr; } }
+
+label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+input, select, textarea {
+  width: 100%; background: var(--in); color: var(--ink); border: 1px solid var(--line);
+  border-radius: 7px; padding: 9px 11px; font-size: 12.5px; font-family: inherit; outline: none;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--acc); }
+textarea { resize: vertical; line-height: 1.5; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  font-family: 'Space Mono', monospace; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em;
+  padding: 9px 14px; border-radius: 7px; border: 1px solid var(--line); background: #232732; color: var(--ink); cursor: pointer; text-decoration: none;
+}
+.btn:hover { border-color: var(--acc); }
+.btn-prim { background: var(--acc); border-color: var(--acc); color: #fff; }
+.btn-prim:hover { background: #ad492b; }
+.btn-green { background: #15803d; border-color: #15803d; color: #fff; }
+.btn-sm { padding: 6px 10px; font-size: 9.8px; }
+.btn-danger { background: rgba(239,68,68,0.14); border-color: rgba(239,68,68,0.38); color: #fca5a5; }
+
+.login-box { max-width: 400px; margin: 70px auto; text-align: center; }
+.msg { font-family: 'Space Mono', monospace; font-size: 11.5px; margin-top: 10px; min-height: 16px; }
+.msg.err { color: #fca5a5; }
+.msg.ok { color: #86efac; }
+
+.cred-box {
+  background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.35);
+  border-radius: 9px; padding: 14px; margin-top: 14px; display: none;
+}
+.cred-box pre {
+  background: var(--in); padding: 11px; border-radius: 6px; font-family: 'Space Mono', monospace;
+  font-size: 11.5px; white-space: pre-wrap; margin: 8px 0; border: 1px solid var(--line); color: #e2e8f0;
+}
+
+.proj-row, .cap-row {
+  border: 1px solid var(--line); border-radius: 9px; padding: 12px 14px; margin-bottom: 9px;
+  background: rgba(255,255,255,0.02); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+}
+.pill { font-family: 'Space Mono', monospace; font-size: 9.5px; padding: 3px 8px; border-radius: 99px; font-weight: 700; }
+.pill-act { background: rgba(34,197,94,0.18); color: #86efac; }
+.pill-pau { background: rgba(245,158,11,0.18); color: #fcd34d; }
+.pill-et { background: rgba(200,90,56,0.2); color: #f6b097; }
+
+/* BLOQUES DE PÁRRAFOS ALINEADOS */
+.blk-card {
+  border: 1px solid var(--line); border-radius: 10px; padding: 14px; margin-bottom: 12px;
+  background: rgba(255,255,255,0.02);
+}
+.blk-head {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+  margin-bottom: 8px;
+}
+.blk-num { font-family: 'Space Mono', monospace; font-size: 10.5px; color: var(--acc); font-weight: 700; }
+
+.nota-form {
+  display: none; margin-top: 10px; padding: 11px; border-radius: 8px;
+  background: rgba(200,90,56,0.1); border: 1px solid rgba(200,90,56,0.35);
+}
+.nota-form.open { display: block; }
+.notas-list { margin-top: 9px; display: flex; flex-direction: column; gap: 6px; }
+.nota-item {
+  background: var(--in); border: 1px solid var(--line); border-left: 3px solid var(--acc);
+  border-radius: 6px; padding: 8px 10px; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; font-size: 12px;
+}
+.nota-hl { color: #f6b097; font-weight: 600; display: block; margin-bottom: 2px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div>
+      <span class="eyebrow">Panel Privado · Lorem Ipsum Ediciones</span>
+      <div class="brand">Estudio de Carga · Visor de Correcciones</div>
+    </div>
+    <div style="display:flex;gap:8px;">
+      <a href="revisor.html" target="_blank" class="btn btn-sm">Abrir Visor ↗</a>
+      <button class="btn btn-sm" id="btnSalir" style="display:none;" onclick="cerrarSesion()">Cerrar sesión</button>
+    </div>
+  </header>
+
+  <!-- LOGIN -->
+  <section id="loginSec" class="card login-box">
+    <h2>Acceso Administración</h2>
+    <p style="font-size:12.5px;color:var(--muted);margin-bottom:16px;">Ingresá tu propiedad <strong>CLAVE_ADMIN</strong> del Apps Script.</p>
+    <div style="text-align:left;margin-bottom:14px;">
+      <label for="inPass">Clave Maestra</label>
+      <input type="password" id="inPass" placeholder="••••••••" onkeydown="if(event.key==='Enter')entrar()">
+    </div>
+    <button class="btn btn-prim" style="width:100%;" id="btnEntrar" onclick="entrar()">Entrar</button>
+    <div class="msg err" id="loginMsg"></div>
+  </section>
+
+  <!-- PANEL PRINCIPAL -->
+  <main id="mainPanel" style="display:none;">
+    <!-- 1. CREAR PROYECTO -->
+    <section class="card">
+      <h2>1. Obras / Clientes</h2>
+      <div class="grid2" style="margin-bottom:10px;">
+        <div><label>Título del libro</label><input type="text" id="newTit" placeholder="Ej: El eco de los limoneros" oninput="autoSlug(this.value)"></div>
+        <div><label>Código de obra (sin espacios)</label><input type="text" id="newId" placeholder="ej: limoneros" oninput="this.value=limpiarId(this.value)"></div>
+        <div><label>Autor / Autora</label><input type="text" id="newAut" placeholder="Ej: Florencia Koss"></div>
+        <div><label>Nota privada</label><input type="text" id="newNota" placeholder="Ej: Corrección Integral · Pagó 50%"></div>
+      </div>
+      <button class="btn btn-prim" id="btnCrearProj" onclick="crearProyecto()">✨ Crear obra y generar clave</button>
+      <div class="msg" id="crearMsg"></div>
+
+      <div class="cred-box" id="credBox">
+        <strong style="color:#86efac;font-size:13px;">✓ ¡Listo! Copiá este mensaje para mandar por WhatsApp:</strong>
+        <pre id="credTxt"></pre>
+        <button class="btn btn-green btn-sm" onclick="copiarCred()">📋 Copiar para WhatsApp</button>
+      </div>
+
+      <div id="listaProyectos" style="margin-top:16px;"></div>
+    </section>
+
+    <!-- 2. EDITOR DE CAPÍTULOS -->
+    <section class="card" id="editorSec" style="display:none;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+        <div>
+          <span class="eyebrow">Cargando capítulos en:</span>
+          <h2 id="edProjTitle" style="margin:0;">Obra</h2>
+        </div>
+        <button class="btn btn-sm" onclick="nuevoCapituloLimpio()">+ Limpiar editor para capítulo nuevo</button>
+      </div>
+
+      <!-- CAPÍTULOS YA SUBIDOS -->
+      <div id="listaCaps" style="margin-bottom:18px;"></div>
+
+      <!-- METADATOS DEL CAPÍTULO -->
+      <div class="grid3" style="margin-bottom:12px;">
+        <div>
+          <label>Etapa</label>
+          <select id="capEtapa">
+            <option value="estilo" selected>1. Corrección de Estilo</option>
+            <option value="ortotipografia">2. Ortotipografía</option>
+          </select>
+        </div>
+        <div>
+          <label>N° Orden</label>
+          <input type="number" id="capOrden" value="1" min="1">
+        </div>
+        <div>
+          <label>Título visible del capítulo</label>
+          <input type="text" id="capTitulo" placeholder="Ej: Capítulo I · El velorio">
+        </div>
+      </div>
+
+      <!-- PASO A: PEGAR ORIGINAL Y EDITADO -->
+      <div style="border:1px dashed var(--line);border-radius:10px;padding:14px;margin-bottom:14px;background:rgba(0,0,0,0.2);">
+        <div class="grid2" style="margin-bottom:10px;">
+          <div>
+            <label>Pegar TEXTO ORIGINAL completo del capítulo</label>
+            <textarea id="rawOrig" rows="5" placeholder="Pegá acá los párrafos originales…"></textarea>
+          </div>
+          <div>
+            <label>Pegar TEXTO EDITADO completo del capítulo</label>
+            <textarea id="rawEdit" rows="5" placeholder="Pegá acá los párrafos corregidos…"></textarea>
+          </div>
+        </div>
+        <button class="btn" onclick="alinearTextos()">⚡ Alinear por párrafos abajo ↓</button>
+        <span style="font-size:11px;color:var(--muted);margin-left:8px;">(Cada salto de párrafo crea un bloque paralelo).</span>
+      </div>
+
+      <!-- PASO B: BLOQUES ALINEADOS + SUBRAYAR Y EXPLICAR -->
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
+        <span class="eyebrow" style="margin:0;">Párrafos alineados (<span id="countBloques">0</span>) · Seleccioná texto a la derecha y tocá Subrayar</span>
+        <button class="btn btn-sm" onclick="agregarBloqueAlFinal()">➕ Agregar párrafo suelto</button>
+      </div>
+
+      <div id="bloquesContainer"></div>
+
+      <div style="margin-top:16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+        <button class="btn btn-green" id="btnGuardarCap" onclick="guardarCapitulo()">💾 Guardar y Publicar Capítulo en Visor</button>
+        <div class="msg" id="capMsg" style="margin:0;"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+// ============================================================================
+// CONFIGURACIÓN: Pegá la misma URL /exec de Apps Script que en revisor.html
+// ============================================================================
+var URL_BACKEND_EXEC = "https://script.google.com/macros/s/AKfycbzuRT--HuxxxDE6pNyWQODtZGJTi5giSjrGXFzV3Yn-4tiwOdq7Zso6IkjCLmyO3zSHNA/exec";
+
+var MASTER = "";
+var PROJ_ACTUAL = null;
+var BLOQUES = []; // [{ orig, edit, notas: [{ texto, explicacion }] }]
+
+function api(fn, args, ok, fail) {
+  if (!URL_BACKEND_EXEC || URL_BACKEND_EXEC.indexOf("PEGAR_") === 0) {
+    fail(new Error("Primero pegá tu URL /exec en URL_BACKEND_EXEC."));
+    return;
+  }
+  fetch(URL_BACKEND_EXEC, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify({ fn: fn, args: args || [] })
+  })
+  .then(function(r) { return r.json(); })
+  .then(function(res) {
+    if (res && res.exito) ok(res.data);
+    else fail(new Error((res && res.error) || "Error de servidor."));
+  })
+  .catch(fail);
+}
+
+function limpiarId(txt) {
+  return String(txt || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase().trim().replace(/[^a-z0-9-\s]/g, "").replace(/\s+/g, "-").replace(/-+/g, "-");
+}
+function autoSlug(v) { document.getElementById("newId").value = limpiarId(v); }
+
+function el(tag, cls, txt) {
+  var e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (txt !== undefined) e.textContent = txt;
+  return e;
+}
+
+function entrar() {
+  var pass = document.getElementById("inPass").value;
+  var msg = document.getElementById("loginMsg");
+  if (!pass) { msg.textContent = "Ingresá la clave."; return; }
+  msg.textContent = "Verificando…";
+  document.getElementById("btnEntrar").disabled = true;
+
+  api("adminListarProyectos", [pass], function(lista) {
+    MASTER = pass;
+    sessionStorage.setItem("li_rev_adm", pass);
+    document.getElementById("loginSec").style.display = "none";
+    document.getElementById("mainPanel").style.display = "block";
+    document.getElementById("btnSalir").style.display = "inline-flex";
+    renderProyectos(lista);
+  }, function(err) {
+    document.getElementById("btnEntrar").disabled = false;
+    msg.textContent = err.message;
+  });
+}
+
+function cerrarSesion() { sessionStorage.removeItem("li_rev_adm"); location.reload(); }
+
+function cargarProyectos() {
+  api("adminListarProyectos", [MASTER], renderProyectos, function(e) { alert(e.message); });
+}
+
+function crearProyecto() {
+  var tit = document.getElementById("newTit").value.trim();
+  var id = limpiarId(document.getElementById("newId").value);
+  var aut = document.getElementById("newAut").value.trim();
+  var nota = document.getElementById("newNota").value.trim();
+  var msg = document.getElementById("crearMsg");
+  if (!tit || !id) { msg.className = "msg err"; msg.textContent = "Completá título y código."; return; }
+
+  msg.className = "msg"; msg.textContent = "Creando obra…";
+  api("adminCrearProyecto", [MASTER, id, tit, aut, nota], function(res) {
+    msg.className = "msg ok"; msg.textContent = "✓ Obra creada.";
+    document.getElementById("newTit").value = "";
+    document.getElementById("newId").value = "";
+    document.getElementById("newAut").value = "";
+    document.getElementById("newNota").value = "";
+    mostrarCredenciales(res.titulo, res.proyectoId, res.clave);
+    cargarProyectos();
+  }, function(e) { msg.className = "msg err"; msg.textContent = e.message; });
+}
+
+function mostrarCredenciales(titulo, id, clave) {
+  var base = window.location.href.replace(/\/[^\/]*$/, "");
+  var url = base + "/revisor.html?obra=" + encodeURIComponent(id);
+  var txt = "Te armé tu acceso privado al Visor de Revisión para «" + titulo + "»:\n\n" +
+            "Link: " + url + "\n" +
+            "Código de obra: " + id + "\n" +
+            "Contraseña: " + clave + "\n\n" +
+            "(Podés entrar desde el celular o compu para comparar original y editado, y tocar los subrayados para ver mis notas).";
+  document.getElementById("credTxt").textContent = txt;
+  document.getElementById("credBox").style.display = "block";
+}
+
+function copiarCred() {
+  navigator.clipboard.writeText(document.getElementById("credTxt").textContent).then(function() {
+    document.getElementById("crearMsg").className = "msg ok";
+    document.getElementById("crearMsg").textContent = "✓ Mensaje copiado.";
+  });
+}
+
+function renderProyectos(lista) {
+  var cont = document.getElementById("listaProyectos");
+  cont.innerHTML = "";
+  if (!lista.length) { cont.appendChild(el("p", "msg", "Todavía no hay obras creadas.")); return; }
+
+  lista.forEach(function(p) {
+    var row = el("div", "proj-row");
+    var left = el("div");
+    var strong = el("strong", "", p.titulo + " ");
+    var pill = el("span", "pill " + (p.estado === "ACTIVO" ? "pill-act" : "pill-pau"), p.estado);
+    var sub = el("div", "", "Código: " + p.proyectoId + (p.autora ? " · " + p.autora : "") + (p.notaAdmin ? " · [" + p.notaAdmin + "]" : ""));
+    sub.style.cssText = "font-family:'Space Mono',monospace;font-size:10.5px;color:var(--muted);margin-top:3px;";
+    left.appendChild(strong); left.appendChild(pill); left.appendChild(sub);
+
+    var btns = el("div");
+    btns.style.cssText = "display:flex;gap:6px;flex-wrap:wrap;";
+
+    var btnEd = el("button", "btn btn-prim btn-sm", "📝 Cargar Capítulos");
+    btnEd.addEventListener("click", function() { abrirProyecto(p); });
+
+    var btnVer = el("a", "btn btn-sm", "Visor ↗");
+    btnVer.href = "revisor.html?obra=" + encodeURIComponent(p.proyectoId);
+    btnVer.target = "_blank";
+
+    var btnTog = el("button", "btn btn-sm", p.estado === "ACTIVO" ? "⏸ Pausar" : "▶ Activar");
+    btnTog.addEventListener("click", function() {
+      api("adminToggleProyecto", [MASTER, p.proyectoId, p.estado === "ACTIVO" ? "PAUSADO" : "ACTIVO"], cargarProyectos, function(e) { alert(e.message); });
+    });
+
+    var btnKey = el("button", "btn btn-sm", "🔑 Nueva clave");
+    btnKey.addEventListener("click", function() {
+      if (!confirm("¿Generar nueva clave para " + p.titulo + "?")) return;
+      api("adminResetearClave", [MASTER, p.proyectoId], function(r) {
+        mostrarCredenciales(p.titulo, r.proyectoId, r.clave);
+      }, function(e) { alert(e.message); });
+    });
+
+    btns.appendChild(btnEd); btns.appendChild(btnVer); btns.appendChild(btnTog); btns.appendChild(btnKey);
+    row.appendChild(left); row.appendChild(btns);
+    cont.appendChild(row);
+  });
+}
+
+function abrirProyecto(p) {
+  PROJ_ACTUAL = p;
+  document.getElementById("editorSec").style.display = "block";
+  document.getElementById("edProjTitle").textContent = p.titulo + " (" + p.proyectoId + ")";
+  nuevoCapituloLimpio();
+  cargarCapitulosDeObra();
+  document.getElementById("editorSec").scrollIntoView({ behavior: "smooth" });
+}
+
+function cargarCapitulosDeObra() {
+  var cont = document.getElementById("listaCaps");
+  cont.innerHTML = "<p class='msg'>Cargando capítulos…</p>";
+  api("adminLeerCapitulos", [MASTER, PROJ_ACTUAL.proyectoId], function(caps) {
+    cont.innerHTML = "";
+    if (!caps.length) { cont.appendChild(el("p", "msg", "Sin capítulos publicados todavía.")); return; }
+    caps.forEach(function(c) {
+      var row = el("div", "cap-row");
+      var left = el("div");
+      var tag = el("span", "pill pill-et", c.etapa === "ortotipografia" ? "ORTO" : "ESTILO");
+      var tit = el("strong", "", " #" + c.orden + " · " + c.tituloCap + " ");
+      var cnt = el("span", "", "(" + (c.bloques ? c.bloques.length : 0) + " párrafos)");
+      cnt.style.cssText = "font-size:11.5px;color:var(--muted);";
+      left.appendChild(tag); left.appendChild(tit); left.appendChild(cnt);
+
+      var btns = el("div"); btns.style.cssText = "display:flex;gap:6px;";
+      var bEd = el("button", "btn btn-sm", "✏ Editar");
+      bEd.addEventListener("click", function() {
+        document.getElementById("capEtapa").value = c.etapa;
+        document.getElementById("capOrden").value = c.orden;
+        document.getElementById("capTitulo").value = c.tituloCap;
+        BLOQUES = JSON.parse(JSON.stringify(c.bloques || []));
+        renderBloques();
+      });
+      var bDel = el("button", "btn btn-sm btn-danger", "🗑");
+      bDel.addEventListener("click", function() {
+        if (!confirm("¿Eliminar " + c.tituloCap + "?")) return;
+        api("adminEliminarCapitulo", [MASTER, c.claveCap], cargarCapitulosDeObra, function(e) { alert(e.message); });
+      });
+      btns.appendChild(bEd); btns.appendChild(bDel);
+      row.appendChild(left); row.appendChild(btns);
+      cont.appendChild(row);
+    });
+  }, function(e) { cont.innerHTML = ""; cont.appendChild(el("p", "msg err", e.message)); });
+}
+
+function nuevoCapituloLimpio() {
+  document.getElementById("capOrden").value = 1;
+  document.getElementById("capTitulo").value = "";
+  document.getElementById("rawOrig").value = "";
+  document.getElementById("rawEdit").value = "";
+  document.getElementById("capMsg").textContent = "";
+  BLOQUES = [];
+  renderBloques();
+}
+
+function alinearTextos() {
+  if (BLOQUES.length && !confirm("¿Reemplazar los bloques actuales de abajo con los textos pegados arriba?")) return;
+  var pOrig = document.getElementById("rawOrig").value.split(/\n+/).map(function(s){return s.trim();}).filter(Boolean);
+  var pEdit = document.getElementById("rawEdit").value.split(/\n+/).map(function(s){return s.trim();}).filter(Boolean);
+  var max = Math.max(pOrig.length, pEdit.length);
+  BLOQUES = [];
+  for (var i = 0; i < max; i++) {
+    BLOQUES.push({ orig: pOrig[i] || "", edit: pEdit[i] || "", notas: [] });
+  }
+  renderBloques();
+}
+
+function agregarBloqueAlFinal() {
+  BLOQUES.push({ orig: "", edit: "", notas: [] });
+  renderBloques();
+}
+
+function empujarEditadoAbajo(idx) {
+  // Mueve el texto editado desde idx hacia abajo 1 posición por si se desfasaron párrafos
+  for (var i = BLOQUES.length - 1; i > idx; i--) {
+    if (i === BLOQUES.length - 1 && BLOQUES[i].edit) {
+      BLOQUES.push({ orig: "", edit: BLOQUES[i].edit, notas: [] });
+    }
+    BLOQUES[i].edit = BLOQUES[i - 1].edit;
+  }
+  if (BLOQUES.length === idx + 1) BLOQUES.push({ orig: "", edit: BLOQUES[idx].edit, notas: [] });
+  BLOQUES[idx].edit = "";
+  renderBloques();
+}
+
+function renderBloques() {
+  var cont = document.getElementById("bloquesContainer");
+  cont.innerHTML = "";
+  document.getElementById("countBloques").textContent = BLOQUES.length;
+
+  BLOQUES.forEach(function(b, idx) {
+    var card = el("div", "blk-card");
+
+    var head = el("div", "blk-head");
+    head.appendChild(el("span", "blk-num", "PÁRRAFO " + (idx + 1)));
+
+    var hBtns = el("div"); hBtns.style.cssText = "display:flex;gap:5px;flex-wrap:wrap;";
+    var bAdd = el("button", "btn btn-sm", "+ Bloque abajo");
+    bAdd.addEventListener("click", function() { BLOQUES.splice(idx + 1, 0, { orig: "", edit: "", notas: [] }); renderBloques(); });
+    var bPush = el("button", "btn btn-sm", "⬇ Empujar Editado");
+    bPush.title = "Corre el texto editado un bloque hacia abajo";
+    bPush.addEventListener("click", function() { empujarEditadoAbajo(idx); });
+    var bDel = el("button", "btn btn-sm btn-danger", "🗑");
+    bDel.addEventListener("click", function() { BLOQUES.splice(idx, 1); renderBloques(); });
+    hBtns.appendChild(bAdd); hBtns.appendChild(bPush); hBtns.appendChild(bDel);
+    head.appendChild(hBtns);
+    card.appendChild(head);
+
+    var grid = el("div", "grid2");
+    var taO = el("textarea"); taO.rows = 3; taO.placeholder = "Original…"; taO.value = b.orig;
+    taO.addEventListener("input", function() { b.orig = taO.value; });
+
+    var taE = el("textarea"); taE.rows = 3; taE.placeholder = "Editado…"; taE.value = b.edit;
+    taE.addEventListener("input", function() { b.edit = taE.value; });
+    grid.appendChild(taO); grid.appendChild(taE);
+    card.appendChild(grid);
+
+    // Barra para subrayar selección o poner nota al párrafo
+    var nBar = el("div"); nBar.style.cssText = "margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;";
+    var btnSub = el("button", "btn btn-sm", "🖍️ Subrayar selección y explicar");
+    var btnNota = el("button", "btn btn-sm", "💬 Nota general al párrafo");
+    nBar.appendChild(btnSub); nBar.appendChild(btnNota);
+    card.appendChild(nBar);
+
+    var nForm = el("div", "nota-form");
+    var inFrase = el("input"); inFrase.placeholder = "Frase exacta a subrayar (vacío = nota general del párrafo)";
+    inFrase.style.marginBottom = "7px";
+    var inExp = el("textarea"); inExp.rows = 2; inExp.placeholder = "Tu explicación editorial (qué cambiaste y por qué)…";
+    inExp.style.marginBottom = "7px";
+
+    var fBtns = el("div"); fBtns.style.cssText = "display:flex;gap:6px;";
+    var bOk = el("button", "btn btn-prim btn-sm", "✓ Agregar explicación");
+    var bCan = el("button", "btn btn-sm", "Cancelar");
+    fBtns.appendChild(bOk); fBtns.appendChild(bCan);
+    nForm.appendChild(el("label", "", "Frase subrayada en el texto editado:"));
+    nForm.appendChild(inFrase);
+    nForm.appendChild(el("label", "", "Explicación para el autor:"));
+    nForm.appendChild(inExp);
+    nForm.appendChild(fBtns);
+    card.appendChild(nForm);
+
+    btnSub.addEventListener("click", function() {
+      var sel = taE.value.substring(taE.selectionStart, taE.selectionEnd).trim();
+      inFrase.value = sel;
+      nForm.classList.add("open");
+      (sel ? inExp : inFrase).focus();
+    });
+    btnNota.addEventListener("click", function() {
+      inFrase.value = "";
+      nForm.classList.add("open");
+      inExp.focus();
+    });
+    bCan.addEventListener("click", function() { nForm.classList.remove("open"); });
+    bOk.addEventListener("click", function() {
+      var exp = inExp.value.trim();
+      if (!exp) { alert("Escribí una explicación."); return; }
+      b.notas = b.notas || [];
+      b.notas.push({ texto: inFrase.value.trim(), explicacion: exp });
+      inExp.value = ""; inFrase.value = "";
+      nForm.classList.remove("open");
+      renderNotasList();
+    });
+
+    var nList = el("div", "notas-list");
+    function renderNotasList() {
+      nList.innerHTML = "";
+      (b.notas || []).forEach(function(n, ni) {
+        var item = el("div", "nota-item");
+        var txtBox = el("div");
+        if (n.texto) txtBox.appendChild(el("span", "nota-hl", "Subrayado: «" + n.texto + "»"));
+        else txtBox.appendChild(el("span", "nota-hl", "Nota general del párrafo:"));
+        txtBox.appendChild(el("div", "", n.explicacion));
+        var delN = el("button", "btn btn-sm btn-danger", "✕");
+        delN.addEventListener("click", function() { b.notas.splice(ni, 1); renderNotasList(); });
+        item.appendChild(txtBox); item.appendChild(delN);
+        nList.appendChild(item);
+      });
+    }
+    renderNotasList();
+    card.appendChild(nList);
+
+    cont.appendChild(card);
+  });
+}
+
+function guardarCapitulo() {
+  if (!PROJ_ACTUAL) return;
+  var etapa = document.getElementById("capEtapa").value;
+  var orden = parseInt(document.getElementById("capOrden").value, 10) || 1;
+  var titulo = document.getElementById("capTitulo").value.trim() || ("Capítulo " + orden);
+  var msg = document.getElementById("capMsg");
+
+  if (!BLOQUES.length) { msg.className = "msg err"; msg.textContent = "Primero alineá al menos un párrafo."; return; }
+  msg.className = "msg"; msg.textContent = "Guardando en la nube…";
+  document.getElementById("btnGuardarCap").disabled = true;
+
+  api("adminGuardarCapitulo", [MASTER, PROJ_ACTUAL.proyectoId, etapa, orden, titulo, BLOQUES], function() {
+    document.getElementById("btnGuardarCap").disabled = false;
+    msg.className = "msg ok"; msg.textContent = "✓ Capítulo publicado en el visor.";
+    cargarCapitulosDeObra();
+  }, function(e) {
+    document.getElementById("btnGuardarCap").disabled = false;
+    msg.className = "msg err"; msg.textContent = e.message;
+  });
+}
+
+(function() {
+  var saved = sessionStorage.getItem("li_rev_adm");
+  if (saved) { document.getElementById("inPass").value = saved; entrar(); }
+})();
+</script>
+</body>
+</html>
