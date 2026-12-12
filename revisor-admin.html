@@ -73,7 +73,6 @@ textarea { resize: vertical; line-height: 1.5; }
 .pill-pau { background: rgba(245,158,11,0.18); color: #fcd34d; }
 .pill-et { background: rgba(200,90,56,0.2); color: #f6b097; }
 
-/* BLOQUES DE PÁRRAFOS ALINEADOS */
 .blk-card {
   border: 1px solid var(--line); border-radius: 10px; padding: 14px; margin-bottom: 12px;
   background: rgba(255,255,255,0.02);
@@ -110,7 +109,6 @@ textarea { resize: vertical; line-height: 1.5; }
     </div>
   </header>
 
-  <!-- LOGIN -->
   <section id="loginSec" class="card login-box">
     <h2>Acceso Administración</h2>
     <p style="font-size:12.5px;color:var(--muted);margin-bottom:16px;">Ingresá tu propiedad <strong>CLAVE_ADMIN</strong> del Apps Script.</p>
@@ -122,9 +120,7 @@ textarea { resize: vertical; line-height: 1.5; }
     <div class="msg err" id="loginMsg"></div>
   </section>
 
-  <!-- PANEL PRINCIPAL -->
   <main id="mainPanel" style="display:none;">
-    <!-- 1. CREAR PROYECTO -->
     <section class="card">
       <h2>1. Obras / Clientes</h2>
       <div class="grid2" style="margin-bottom:10px;">
@@ -145,7 +141,6 @@ textarea { resize: vertical; line-height: 1.5; }
       <div id="listaProyectos" style="margin-top:16px;"></div>
     </section>
 
-    <!-- 2. EDITOR DE CAPÍTULOS -->
     <section class="card" id="editorSec" style="display:none;">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
         <div>
@@ -155,10 +150,8 @@ textarea { resize: vertical; line-height: 1.5; }
         <button class="btn btn-sm" onclick="nuevoCapituloLimpio()">+ Limpiar editor para capítulo nuevo</button>
       </div>
 
-      <!-- CAPÍTULOS YA SUBIDOS -->
       <div id="listaCaps" style="margin-bottom:18px;"></div>
 
-      <!-- METADATOS DEL CAPÍTULO -->
       <div class="grid3" style="margin-bottom:12px;">
         <div>
           <label>Etapa</label>
@@ -177,7 +170,6 @@ textarea { resize: vertical; line-height: 1.5; }
         </div>
       </div>
 
-      <!-- PASO A: PEGAR ORIGINAL Y EDITADO -->
       <div style="border:1px dashed var(--line);border-radius:10px;padding:14px;margin-bottom:14px;background:rgba(0,0,0,0.2);">
         <div class="grid2" style="margin-bottom:10px;">
           <div>
@@ -190,13 +182,12 @@ textarea { resize: vertical; line-height: 1.5; }
           </div>
         </div>
         <button class="btn" onclick="alinearTextos()">⚡ Alinear por párrafos abajo ↓</button>
-        <span style="font-size:11px;color:var(--muted);margin-left:8px;">(Cada salto de párrafo crea un bloque paralelo).</span>
+        <span style="font-size:11px;color:var(--muted);margin-left:8px;">(Si dividiste un párrafo, podés unirlo abajo con «⬆ Unir arriba» o poner Enter dentro de la misma caja).</span>
       </div>
 
-      <!-- PASO B: BLOQUES ALINEADOS + SUBRAYAR Y EXPLICAR -->
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
-        <span class="eyebrow" style="margin:0;">Párrafos alineados (<span id="countBloques">0</span>) · Seleccioná texto a la derecha y tocá Subrayar</span>
-        <button class="btn btn-sm" onclick="agregarBloqueAlFinal()">➕ Agregar párrafo suelto</button>
+        <span class="eyebrow" style="margin:0;">Bloques alineados (<span id="countBloques">0</span>) · Seleccioná texto a la derecha y tocá Subrayar</span>
+        <button class="btn btn-sm" onclick="agregarBloqueAlFinal()">➕ Agregar bloque suelto</button>
       </div>
 
       <div id="bloquesContainer"></div>
@@ -210,14 +201,11 @@ textarea { resize: vertical; line-height: 1.5; }
 </div>
 
 <script>
-// ============================================================================
-// CONFIGURACIÓN: Pegá la misma URL /exec de Apps Script que en revisor.html
-// ============================================================================
 var URL_BACKEND_EXEC = "https://script.google.com/macros/s/AKfycbzuRT--HuxxxDE6pNyWQODtZGJTi5giSjrGXFzV3Yn-4tiwOdq7Zso6IkjCLmyO3zSHNA/exec";
 
 var MASTER = "";
 var PROJ_ACTUAL = null;
-var BLOQUES = []; // [{ orig, edit, notas: [{ texto, explicacion }] }]
+var BLOQUES = [];
 
 function api(fn, args, ok, fail) {
   if (!URL_BACKEND_EXEC || URL_BACKEND_EXEC.indexOf("PEGAR_") === 0) {
@@ -378,7 +366,7 @@ function cargarCapitulosDeObra() {
       var left = el("div");
       var tag = el("span", "pill pill-et", c.etapa === "ortotipografia" ? "ORTO" : "ESTILO");
       var tit = el("strong", "", " #" + c.orden + " · " + c.tituloCap + " ");
-      var cnt = el("span", "", "(" + (c.bloques ? c.bloques.length : 0) + " párrafos)");
+      var cnt = el("span", "", "(" + (c.bloques ? c.bloques.length : 0) + " bloques)");
       cnt.style.cssText = "font-size:11.5px;color:var(--muted);";
       left.appendChild(tag); left.appendChild(tit); left.appendChild(cnt);
 
@@ -431,7 +419,6 @@ function agregarBloqueAlFinal() {
 }
 
 function empujarEditadoAbajo(idx) {
-  // Mueve el texto editado desde idx hacia abajo 1 posición por si se desfasaron párrafos
   for (var i = BLOQUES.length - 1; i > idx; i--) {
     if (i === BLOQUES.length - 1 && BLOQUES[i].edit) {
       BLOQUES.push({ orig: "", edit: BLOQUES[i].edit, notas: [] });
@@ -440,6 +427,23 @@ function empujarEditadoAbajo(idx) {
   }
   if (BLOQUES.length === idx + 1) BLOQUES.push({ orig: "", edit: BLOQUES[idx].edit, notas: [] });
   BLOQUES[idx].edit = "";
+  renderBloques();
+}
+
+function unirConArriba(idx) {
+  if (idx <= 0) return;
+  var prev = BLOQUES[idx - 1];
+  var curr = BLOQUES[idx];
+  if (curr.orig && curr.orig.trim()) {
+    prev.orig = prev.orig ? (prev.orig.trim() + "\n" + curr.orig.trim()) : curr.orig.trim();
+  }
+  if (curr.edit && curr.edit.trim()) {
+    prev.edit = prev.edit ? (prev.edit.trim() + "\n" + curr.edit.trim()) : curr.edit.trim();
+  }
+  if (curr.notas && curr.notas.length) {
+    prev.notas = (prev.notas || []).concat(curr.notas);
+  }
+  BLOQUES.splice(idx, 1);
   renderBloques();
 }
 
@@ -452,9 +456,15 @@ function renderBloques() {
     var card = el("div", "blk-card");
 
     var head = el("div", "blk-head");
-    head.appendChild(el("span", "blk-num", "PÁRRAFO " + (idx + 1)));
+    head.appendChild(el("span", "blk-num", "BLOQUE " + (idx + 1)));
 
     var hBtns = el("div"); hBtns.style.cssText = "display:flex;gap:5px;flex-wrap:wrap;";
+    if (idx > 0) {
+      var bUnir = el("button", "btn btn-sm", "⬆ Unir arriba");
+      bUnir.title = "Junta este bloque adentro del bloque anterior conservando saltos de párrafo y notas";
+      bUnir.addEventListener("click", function() { unirConArriba(idx); });
+      hBtns.appendChild(bUnir);
+    }
     var bAdd = el("button", "btn btn-sm", "+ Bloque abajo");
     bAdd.addEventListener("click", function() { BLOQUES.splice(idx + 1, 0, { orig: "", edit: "", notas: [] }); renderBloques(); });
     var bPush = el("button", "btn btn-sm", "⬇ Empujar Editado");
@@ -467,23 +477,26 @@ function renderBloques() {
     card.appendChild(head);
 
     var grid = el("div", "grid2");
-    var taO = el("textarea"); taO.rows = 3; taO.placeholder = "Original…"; taO.value = b.orig;
+    var linesO = ((b.orig || "").match(/\n/g) || []).length;
+    var linesE = ((b.edit || "").match(/\n/g) || []).length;
+    var rowsCalc = Math.min(10, Math.max(3, Math.max(linesO, linesE) + 3));
+
+    var taO = el("textarea"); taO.rows = rowsCalc; taO.placeholder = "Original…"; taO.value = b.orig;
     taO.addEventListener("input", function() { b.orig = taO.value; });
 
-    var taE = el("textarea"); taE.rows = 3; taE.placeholder = "Editado…"; taE.value = b.edit;
+    var taE = el("textarea"); taE.rows = rowsCalc; taE.placeholder = "Editado…"; taE.value = b.edit;
     taE.addEventListener("input", function() { b.edit = taE.value; });
     grid.appendChild(taO); grid.appendChild(taE);
     card.appendChild(grid);
 
-    // Barra para subrayar selección o poner nota al párrafo
     var nBar = el("div"); nBar.style.cssText = "margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;";
     var btnSub = el("button", "btn btn-sm", "🖍️ Subrayar selección y explicar");
-    var btnNota = el("button", "btn btn-sm", "💬 Nota general al párrafo");
+    var btnNota = el("button", "btn btn-sm", "💬 Nota general al bloque");
     nBar.appendChild(btnSub); nBar.appendChild(btnNota);
     card.appendChild(nBar);
 
     var nForm = el("div", "nota-form");
-    var inFrase = el("input"); inFrase.placeholder = "Frase exacta a subrayar (vacío = nota general del párrafo)";
+    var inFrase = el("input"); inFrase.placeholder = "Frase exacta a subrayar (vacío = nota general del bloque)";
     inFrase.style.marginBottom = "7px";
     var inExp = el("textarea"); inExp.rows = 2; inExp.placeholder = "Tu explicación editorial (qué cambiaste y por qué)…";
     inExp.style.marginBottom = "7px";
@@ -528,7 +541,7 @@ function renderBloques() {
         var item = el("div", "nota-item");
         var txtBox = el("div");
         if (n.texto) txtBox.appendChild(el("span", "nota-hl", "Subrayado: «" + n.texto + "»"));
-        else txtBox.appendChild(el("span", "nota-hl", "Nota general del párrafo:"));
+        else txtBox.appendChild(el("span", "nota-hl", "Nota general del bloque:"));
         txtBox.appendChild(el("div", "", n.explicacion));
         var delN = el("button", "btn btn-sm btn-danger", "✕");
         delN.addEventListener("click", function() { b.notas.splice(ni, 1); renderNotasList(); });
@@ -550,7 +563,7 @@ function guardarCapitulo() {
   var titulo = document.getElementById("capTitulo").value.trim() || ("Capítulo " + orden);
   var msg = document.getElementById("capMsg");
 
-  if (!BLOQUES.length) { msg.className = "msg err"; msg.textContent = "Primero alineá al menos un párrafo."; return; }
+  if (!BLOQUES.length) { msg.className = "msg err"; msg.textContent = "Primero alineá al menos un bloque."; return; }
   msg.className = "msg"; msg.textContent = "Guardando en la nube…";
   document.getElementById("btnGuardarCap").disabled = true;
 
