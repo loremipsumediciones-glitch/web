@@ -57,15 +57,16 @@ input:focus, select:focus { border-color: var(--accent); }
 
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-  font-family: var(--mono); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em;
-  padding: 10px 16px; border-radius: 8px; border: 1px solid var(--line); background: #fff; color: var(--ink); cursor: pointer;
+  font-family: var(--mono); font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em;
+  padding: 9px 14px; border-radius: 8px; border: 1px solid var(--line); background: #fff; color: var(--ink); cursor: pointer;
 }
+.btn.activo { background: var(--accent); border-color: var(--accent); color: #fff; }
 .btn-prim { background: var(--accent); border-color: var(--accent); color: #fff; }
 .btn-prim:hover { background: #9b4328; }
 .btn-dark { background: #23252c; border-color: rgba(255,255,255,0.16); color: #F4EFE6; padding: 7px 12px; font-size: 10px; }
 .err { color: #b91c1c; font-family: var(--mono); font-size: 11.5px; margin-top: 10px; min-height: 16px; }
 
-/* CABECERA DEL LIBRO Y CONTROLES */
+/* CABECERA Y CONTROLES */
 .wrap { max-width: 1180px; margin: 0 auto; padding: 24px 16px 70px 16px; }
 .book-head {
   background: #fff; border: 1px solid var(--line); border-radius: 14px;
@@ -75,9 +76,11 @@ input:focus, select:focus { border-color: var(--accent); }
 .book-head h2 { font-family: var(--serif); font-size: 2.2rem; line-height: 1.05; margin-bottom: 3px; }
 .book-head span { font-size: 13px; color: var(--muted); }
 
+.view-mode-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+
 .controls-bar {
   display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 .etapa-tabs { display: inline-flex; background: rgba(22,21,19,0.06); padding: 4px; border-radius: 99px; gap: 4px; }
 .etapa-btn {
@@ -90,7 +93,6 @@ input:focus, select:focus { border-color: var(--accent); }
 .cap-select-wrap { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .cap-select-wrap select { width: auto; min-width: 240px; background: #fff; font-weight: 600; }
 
-/* LEYENDA DE AYUDA */
 .hint-strip {
   background: #EFE9DD; border-left: 3px solid var(--accent); padding: 10px 14px;
   border-radius: 0 8px 8px 0; font-size: 12.5px; color: #36332f; margin-bottom: 18px;
@@ -98,31 +100,87 @@ input:focus, select:focus { border-color: var(--accent); }
 }
 .mob-swipe-hint { display: none; font-family: var(--mono); font-size: 10.5px; color: var(--accent); font-weight: 700; }
 
-/* BLOQUES COMPARATIVOS (ESCRITORIO) */
+/* HOJA CONTINUA COMPARADA (ESCRITORIO) */
 .cap-titulo-grande {
-  font-family: var(--serif); font-size: 1.9rem; font-weight: 700; margin-bottom: 14px; color: var(--ink);
-}
-.col-headers {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 8px; padding: 0 4px;
-}
-.col-hdr {
-  font-family: var(--mono); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); font-weight: 700;
+  font-family: var(--serif); font-size: 2rem; font-weight: 700; margin-bottom: 14px; color: var(--ink);
 }
 
-.par-row {
-  margin-bottom: 14px;
+.book-sheet {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(22, 21, 19, 0.04);
 }
+
+.col-headers {
+  display: grid; grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid var(--line);
+  background: #F4EFE6;
+}
+.col-hdr {
+  padding: 11px 28px;
+  font-family: var(--mono); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); font-weight: 700;
+}
+.col-hdr:first-child { border-right: 1px solid var(--line); }
+
+.par-row {
+  border-bottom: 1px dashed rgba(22, 21, 19, 0.1);
+}
+.par-row:last-child { border-bottom: none; }
+
 .par-track {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: stretch;
+  display: grid; grid-template-columns: 1fr 1fr; align-items: stretch;
 }
 .par-card {
-  background: var(--card); border: 1px solid var(--line); border-radius: 11px; padding: 16px 18px;
-  font-family: var(--serif); font-size: 1.24rem; line-height: 1.58; color: var(--ink);
+  padding: 20px 28px;
+  font-family: var(--serif); font-size: 1.24rem; line-height: 1.68; color: var(--ink);
+  text-align: justify;
   user-select: text;
 }
-.par-card.orig { background: var(--orig-bg); color: #4a463f; }
-.par-card.edit { border-left: 3px solid var(--accent); }
-.card-tag-mob { display: none; font-family: var(--mono); font-size: 9px; letter-spacing: .15em; text-transform: uppercase; margin-bottom: 6px; font-weight: 700; }
+.par-card.orig {
+  background: var(--orig-bg);
+  color: #4a463f;
+  border-right: 1px solid var(--line);
+}
+.par-card.edit {
+  background: var(--card);
+}
+
+/* SANGRÍA Y FORMATO DE LIBRO EN CADA PÁRRAFO */
+.par-card p {
+  text-indent: 1.7em;
+  margin-bottom: 0.75em;
+}
+.par-card p:last-child { margin-bottom: 0; }
+
+.par-card p.p-meta {
+  text-indent: 0;
+  text-align: left;
+  font-style: italic;
+  color: var(--muted);
+  margin-bottom: 1.1em;
+}
+
+.card-tag-mob { display: none; font-family: var(--mono); font-size: 9px; letter-spacing: .15em; text-transform: uppercase; margin-bottom: 8px; font-weight: 700; text-align: left; }
+
+/* MODO LECTURA CORRIDA (COMPU Y CELULAR) */
+body.modo-corrido .book-sheet {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 32px 0;
+}
+body.modo-corrido .col-headers { display: none; }
+body.modo-corrido .par-row { border-bottom: none; }
+body.modo-corrido .par-track { display: block; }
+body.modo-corrido .par-card.orig { display: none; }
+body.modo-corrido .par-card.edit {
+  padding: 6px 48px;
+  border: none;
+  font-size: 1.3rem;
+}
+body.modo-corrido .mob-swipe-hint { display: none !important; }
+body.modo-corrido .card-tag-mob { display: none !important; }
 
 /* TEXTO SUBRAYADO CLICKEABLE PARA ABRIR EXPLICACIÓN */
 .hl-mark {
@@ -144,7 +202,7 @@ input:focus, select:focus { border-color: var(--accent); }
 
 .nota-drawer {
   display: none;
-  margin-top: 10px;
+  margin: 10px 0 14px 0;
   background: #FAF6F0;
   border: 1px solid rgba(184, 82, 52, 0.35);
   border-left: 3.5px solid var(--accent);
@@ -153,6 +211,8 @@ input:focus, select:focus { border-color: var(--accent); }
   font-family: var(--sans);
   font-size: 13px;
   line-height: 1.5;
+  text-align: left;
+  text-indent: 0;
   color: #2b2824;
 }
 .nota-drawer.open { display: block; }
@@ -166,11 +226,18 @@ input:focus, select:focus { border-color: var(--accent); }
   padding: 40px 20px; text-align: center; color: var(--muted); font-size: 14px;
 }
 
-/* MODO MÓVIL: DESLIZAR HACIA EL COSTADO */
+/* MODO MÓVIL: DESLIZAR HACIA EL COSTADO EN MODO COMPARAR */
 @media (max-width: 840px) {
-  .col-headers { display: none; }
-  .mob-swipe-hint { display: inline; }
-  .par-track {
+  .par-card { text-align: left; }
+  body:not(.modo-corrido) .book-sheet {
+    background: transparent; border: none; border-radius: 0; box-shadow: none; overflow: visible;
+  }
+  body:not(.modo-corrido) .col-headers { display: none; }
+  body:not(.modo-corrido) .mob-swipe-hint { display: inline; }
+  body:not(.modo-corrido) .par-row {
+    border-bottom: none; margin-bottom: 14px;
+  }
+  body:not(.modo-corrido) .par-track {
     display: flex;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
@@ -178,21 +245,24 @@ input:focus, select:focus { border-color: var(--accent); }
     padding-bottom: 6px;
     scrollbar-width: none;
   }
-  .par-track::-webkit-scrollbar { display: none; }
-  .par-card {
+  body:not(.modo-corrido) .par-track::-webkit-scrollbar { display: none; }
+  body:not(.modo-corrido) .par-card {
     flex: 0 0 88%;
     scroll-snap-align: start;
     font-size: 1.15rem;
-    padding: 14px 15px;
+    padding: 16px 16px;
+    border: 1px solid var(--line);
+    border-radius: 11px;
   }
-  .card-tag-mob { display: block; color: var(--muted); }
-  .par-card.edit .card-tag-mob { color: var(--accent); }
-}
+  body:not(.modo-corrido) .par-card.edit { border-left: 3px solid var(--accent); }
+  body:not(.modo-corrido) .card-tag-mob { display: block; color: var(--muted); }
+  body:not(.modo-corrido) .par-card.edit .card-tag-mob { color: var(--accent); }
 
-.mob-only-btns { display: none; gap: 6px; }
-@media (max-width: 840px) { .mob-only-btns { display: flex; } }
-body.mob-ver-edit .par-card.orig { display: none; }
-body.mob-ver-edit .par-card.edit { flex: 0 0 100%; }
+  body.modo-corrido .par-card.edit {
+    padding: 6px 20px;
+    font-size: 1.18rem;
+  }
+}
 </style>
 </head>
 <body>
@@ -215,7 +285,6 @@ body.mob-ver-edit .par-card.edit { flex: 0 0 100%; }
   </div>
 </header>
 
-<!-- LOGIN -->
 <section class="login-wrap" id="loginSec">
   <div class="login-card">
     <h1>Acceso Privado de Obra</h1>
@@ -233,7 +302,6 @@ body.mob-ver-edit .par-card.edit { flex: 0 0 100%; }
   </div>
 </section>
 
-<!-- VISOR -->
 <main class="wrap" id="visorMain" style="display:none;">
   <div class="book-head">
     <div>
@@ -241,9 +309,9 @@ body.mob-ver-edit .par-card.edit { flex: 0 0 100%; }
       <h2 id="bookTitle">Título de la Obra</h2>
       <span id="bookAuthor">Autora</span>
     </div>
-    <div class="mob-only-btns">
-      <button class="btn" id="btnSwipeMode" onclick="setMobMode('swipe')">⇄ Deslizar</button>
-      <button class="btn" id="btnEditOnly" onclick="setMobMode('edit')">Solo Editada</button>
+    <div class="view-mode-btns">
+      <button class="btn activo" id="btnModoComparar" onclick="setViewMode('comparar')">⇄ Comparar</button>
+      <button class="btn" id="btnModoCorrido" onclick="setViewMode('corrido')">📖 Lectura corrida</button>
     </div>
   </div>
 
@@ -267,9 +335,6 @@ body.mob-ver-edit .par-card.edit { flex: 0 0 100%; }
 </main>
 
 <script>
-// ============================================================================
-// CONFIGURACIÓN: Pegá la URL /exec de tu nuevo Apps Script
-// ============================================================================
 var URL_BACKEND_EXEC = "https://script.google.com/macros/s/AKfycbzuRT--HuxxxDE6pNyWQODtZGJTi5giSjrGXFzV3Yn-4tiwOdq7Zso6IkjCLmyO3zSHNA/exec";
 
 var DATA_PROYECTO = null;
@@ -318,8 +383,11 @@ function entrar() {
 
 function cerrarSesion() { location.reload(); }
 
-function setMobMode(m) {
-  document.body.classList.toggle("mob-ver-edit", m === "edit");
+function setViewMode(m) {
+  var corrido = (m === "corrido");
+  document.body.classList.toggle("modo-corrido", corrido);
+  document.getElementById("btnModoComparar").classList.toggle("activo", !corrido);
+  document.getElementById("btnModoCorrido").classList.toggle("activo", corrido);
 }
 
 function cambiarEtapa(et) {
@@ -362,15 +430,30 @@ function renderVacio() {
   st.appendChild(box);
 }
 
-// Renderiza de forma 100% segura (sin innerHTML) y subraya las frases exactas con notas
+function esMetaParrafo(txt) {
+  var t = String(txt || "").trim();
+  return t.length > 0 && t.length < 85 && /^(Provincia de |Prólogo|Capítulo |Epílogo|Primera parte|Segunda parte|Tercera parte|Cuarta parte)/i.test(t);
+}
+
+function renderParrafosSimples(contenedor, texto) {
+  var partes = String(texto || "").split(/\n+/);
+  partes.forEach(function(lin) {
+    var t = lin.trim();
+    if (!t) return;
+    var p = document.createElement("p");
+    if (esMetaParrafo(t)) p.className = "p-meta";
+    p.textContent = t;
+    contenedor.appendChild(p);
+  });
+}
+
 function construirTextoConNotas(contenedor, texto, notas, drawerEl) {
   if (!notas || !notas.length) {
-    contenedor.textContent = texto;
+    renderParrafosSimples(contenedor, texto);
     return;
   }
 
-  // Buscar coincidencia de frases en el texto para subrayarlas
-  var fragmentos = [{ str: texto, nota: null }];
+  var fragmentos = [{ str: String(texto || ""), nota: null }];
   notas.forEach(function(n) {
     var needle = String(n.texto || "").trim();
     if (!needle) return;
@@ -387,33 +470,52 @@ function construirTextoConNotas(contenedor, texto, notas, drawerEl) {
     fragmentos = nuevos;
   });
 
+  var pActual = document.createElement("p");
+  contenedor.appendChild(pActual);
   var huboSubrayado = false;
+
   fragmentos.forEach(function(seg) {
-    if (!seg.nota) {
-      contenedor.appendChild(document.createTextNode(seg.str));
-    } else {
-      huboSubrayado = true;
-      var span = document.createElement("span");
-      span.className = "hl-mark";
-      span.textContent = seg.str;
-      span.title = "Tocá para leer la explicación";
-      span.addEventListener("click", function() {
-        mostrarNota(drawerEl, seg.nota.explicacion, span);
-      });
-      contenedor.appendChild(span);
-    }
+    var lineas = seg.str.split(/\n+/);
+    lineas.forEach(function(lin, li) {
+      if (li > 0) {
+        pActual = document.createElement("p");
+        contenedor.appendChild(pActual);
+      }
+      var limpio = lin.replace(/^\t+/, "");
+      if (!limpio) return;
+      if (!seg.nota) {
+        pActual.appendChild(document.createTextNode(limpio));
+      } else {
+        huboSubrayado = true;
+        var span = document.createElement("span");
+        span.className = "hl-mark";
+        span.textContent = limpio;
+        span.title = "Tocá para leer la explicación";
+        span.addEventListener("click", function() {
+          mostrarNota(drawerEl, seg.nota.explicacion, span);
+        });
+        pActual.appendChild(span);
+      }
+    });
   });
 
-  // Si hay notas generales de párrafo (sin frase subrayada), agregar chip discreto
+  var ps = contenedor.querySelectorAll("p");
+  for (var j = ps.length - 1; j >= 0; j--) {
+    var txtP = ps[j].textContent.trim();
+    if (!txtP) ps[j].parentNode.removeChild(ps[j]);
+    else if (esMetaParrafo(txtP)) ps[j].className = "p-meta";
+  }
+
   var notasGenerales = notas.filter(function(n) { return !String(n.texto || "").trim(); });
   if (notasGenerales.length || !huboSubrayado) {
+    var listaMostrar = notasGenerales.length ? notasGenerales : notas;
     var wrapBtn = document.createElement("div");
     var btn = document.createElement("button");
     btn.className = "nota-chip-btn";
     btn.type = "button";
     btn.textContent = "💬 Leer nota editorial";
     btn.addEventListener("click", function() {
-      var txtAll = notas.map(function(n) { return n.explicacion; }).join(" · ");
+      var txtAll = listaMostrar.map(function(n) { return n.explicacion; }).join(" · ");
       mostrarNota(drawerEl, txtAll, btn);
     });
     wrapBtn.appendChild(btn);
@@ -423,9 +525,20 @@ function construirTextoConNotas(contenedor, texto, notas, drawerEl) {
 
 function mostrarNota(drawerEl, texto, triggerEl) {
   var yaAbierta = drawerEl.classList.contains("open") && drawerEl.getAttribute("data-txt") === texto;
+  var card = drawerEl.closest ? drawerEl.closest(".par-card") : drawerEl.parentNode;
+  if (card) {
+    var marks = card.querySelectorAll(".hl-mark.abierta");
+    for (var i = 0; i < marks.length; i++) marks[i].classList.remove("abierta");
+  }
   drawerEl.classList.remove("open");
-  if (triggerEl && triggerEl.classList.contains("hl-mark")) triggerEl.classList.remove("abierta");
   if (yaAbierta) return;
+
+  var pPadre = (triggerEl && triggerEl.closest) ? triggerEl.closest("p") : null;
+  if (pPadre && pPadre.parentNode && card && card.contains(pPadre)) {
+    pPadre.parentNode.insertBefore(drawerEl, pPadre.nextSibling);
+  } else if (card) {
+    card.appendChild(drawerEl);
+  }
 
   drawerEl.innerHTML = "";
   drawerEl.setAttribute("data-txt", texto);
@@ -451,12 +564,15 @@ function renderCapituloActual() {
   h3.textContent = cap.tituloCap;
   st.appendChild(h3);
 
+  var sheet = document.createElement("div");
+  sheet.className = "book-sheet";
+
   var colHdrs = document.createElement("div");
   colHdrs.className = "col-headers";
   var c1 = document.createElement("div"); c1.className = "col-hdr"; c1.textContent = "Tu texto original";
   var c2 = document.createElement("div"); c2.className = "col-hdr"; c2.textContent = "Edición sugerida (tocá lo subrayado)";
   colHdrs.appendChild(c1); colHdrs.appendChild(c2);
-  st.appendChild(colHdrs);
+  sheet.appendChild(colHdrs);
 
   (cap.bloques || []).forEach(function(b) {
     var row = document.createElement("div");
@@ -465,14 +581,13 @@ function renderCapituloActual() {
     var track = document.createElement("div");
     track.className = "par-track";
 
-    // Tarjeta Original
     var cardOrig = document.createElement("div");
     cardOrig.className = "par-card orig";
     var tagO = document.createElement("span"); tagO.className = "card-tag-mob"; tagO.textContent = "Original";
-    var pO = document.createElement("div"); pO.textContent = b.orig || "(Párrafo agregado en edición)";
+    var pO = document.createElement("div");
+    renderParrafosSimples(pO, b.orig || "(Bloque agregado en edición)");
     cardOrig.appendChild(tagO); cardOrig.appendChild(pO);
 
-    // Tarjeta Editada + Drawer de explicación
     var cardEdit = document.createElement("div");
     cardEdit.className = "par-card edit";
     var tagE = document.createElement("span"); tagE.className = "card-tag-mob"; tagE.textContent = "Edición sugerida →";
@@ -480,7 +595,7 @@ function renderCapituloActual() {
     var drawer = document.createElement("div");
     drawer.className = "nota-drawer";
 
-    construirTextoConNotas(pE, b.edit || "(Párrafo quitado en edición)", b.notas || [], drawer);
+    construirTextoConNotas(pE, b.edit || "(Bloque quitado en edición)", b.notas || [], drawer);
     cardEdit.appendChild(tagE);
     cardEdit.appendChild(pE);
     cardEdit.appendChild(drawer);
@@ -488,8 +603,10 @@ function renderCapituloActual() {
     track.appendChild(cardOrig);
     track.appendChild(cardEdit);
     row.appendChild(track);
-    st.appendChild(row);
+    sheet.appendChild(row);
   });
+
+  st.appendChild(sheet);
 }
 
 (function() {
